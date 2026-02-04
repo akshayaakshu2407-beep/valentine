@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f4c81, #1e90ff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 40px 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 1.9rem;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #0f4c81;
+      font-weight: 600;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    #noBtn {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      position: absolute;
+      right: 0;
+    }
+
+    .message {
+      display: none;
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💙</h1>
+
+    <div class="buttons" id="buttons">
+      <button id="yesBtn">Yes! Of course</button>
+      <button id="noBtn">No! I can’t</button>
+    </div>
+
+    <div class="message" id="message">
+      <p>Get ready for the day, my dear baby boy 💙</p>
+      <p><strong>I love you ❤️</strong></p>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" preload="auto" loop>
+  <source src="krishna.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const buttons = document.getElementById("buttons");
+  const message = document.getElementById("message");
+  const music = document.getElementById("bgMusic");
+
+  function moveNoButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 60 - 30;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+
+  yesBtn.addEventListener("click", async () => {
+    buttons.style.display = "none";
+    message.style.display = "block";
+
+    try {
+      music.currentTime = 55;   // start from 0:55
+      await music.play();       // force play after click
+    } catch (err) {
+      console.log("Audio blocked, user interaction required again.");
+    }
+  });
+</script>
+ 
+</body>
+</html>
